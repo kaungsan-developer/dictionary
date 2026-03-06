@@ -1,0 +1,75 @@
+<!doctype html>
+<html>
+  <head>
+    <style>
+      body {
+        font-family: "Times New Roman", Times, serif;
+        text-align: center;
+        width: 350px;
+        padding: 10px 0;
+        font-size: 17px;
+      }
+      .search-form {
+        margin-bottom: 20px;
+      }
+      .search-input {
+        padding: 10px;
+        font-size: 16px;
+      }
+      /* UL container */
+      .word {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 10px; /* space between list items */
+        text-align: left;
+      }
+
+      /* LI items */
+      .word li {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        padding: 10px;
+        border-radius: 8px;
+        background-color: #f9f9f9;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
+      button {
+        margin-top: 10px;
+        padding: 10px 20px;
+        font-size: 16px;
+        cursor: pointer;
+      }
+
+      body::-webkit-scrollbar {
+        display: none;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div>
+      <form id="search-form" class="search-form">
+        <input
+          type="text"
+          class="search-input"
+          id="search-input"
+          placeholder="Enter a word..."
+        />
+        <button type="submit">Search</button>
+      </form>
+
+      <div id="display-search-word"></div>
+    </div>
+    <ul class="word" id="word">
+      Loading...
+    </ul>
+
+    <button id="refresh">Refresh</button>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
