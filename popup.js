@@ -100,6 +100,8 @@ function displayRandomWords(wordDataArray) {
     quote.textContent = `Quote: "${wordData.quote}"`;
     li.appendChild(quote);
 
+    const speakBtn = createSpeakButton(wordData.word);
+    li.appendChild(speakBtn);
     // Append li to the container
     listContainer.appendChild(li);
   });
@@ -127,8 +129,12 @@ function displaySearchedWord(wordData) {
   quote.textContent = `Quote: "${wordData.quote}"`;
   searchContainer.appendChild(quote);
 
-  searchContainer.style.borderBottom = "1px solid #ccc";
+  const speakBtn = createSpeakButton(wordData.word);
+  searchContainer.appendChild(speakBtn);
+
+  searchContainer.style.borderBottom = "2px solid #ccc";
   searchContainer.style.marginBottom = "15px";
+  searchContainer.style.paddingBottom = "10px";
 }
 
 // Refresh button
@@ -147,6 +153,27 @@ document.getElementById("search-form").addEventListener("submit", async (e) => {
     searchInput.value = ""; // Clear input after search
   }
 });
+let slower = false;
+function wordReader(word) {
+  const speech = new SpeechSynthesisUtterance(word);
+  speech.lang = "en-US";
+  speech.rate = slower ? 0.6 : 1;
+  speech.pitch = 0.9;
+  speech.volume = 1;
+
+  speechSynthesis.speak(speech);
+  slower = !slower;
+}
+
+function createSpeakButton(word) {
+  const speakBtn = document.createElement("button");
+  speakBtn.textContent = "speak";
+  speakBtn.style.marginTop = "5px";
+  speakBtn.style.cursor = "pointer";
+  speakBtn.addEventListener("click", () => wordReader(word));
+
+  return speakBtn;
+}
 
 // Initial fetch of random words when popup opens
 fetchRandomWords();
